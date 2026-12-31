@@ -1,0 +1,26 @@
+stages:
+- prepare
+- build
+- package
+- images
+- deliver
+variables:
+  GIT_DEPTH: '30'
+  GIT_STRATEGY: clone
+windows:
+  stage: build
+  tags:
+  - windows
+  - powershell
+  rules:
+  - if: $CI_COMMIT_TAG && $CI_COMMIT_REF_PROTECTED == "true"
+  - if: ($CI_PIPELINE_SOURCE == "web" || $CI_PIPELINE_SOURCE == "api") && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_COMMIT_REF_PROTECTED == "true"
+      && $RELEASE_TAG
+  script:
+  - '& (Join-Path $env:CI_PROJECT_DIR ''.gitlab/release/windows.ps1'')'
+  artifacts:
+    name: $CI_PROJECT_PATH_SLUG-$CI_COMMIT_SHORT_SHA-windows
+    expire_in: 14 days
+    paths:
+    - release-files/
+    - .delivery/$CI_JOB_ID/
