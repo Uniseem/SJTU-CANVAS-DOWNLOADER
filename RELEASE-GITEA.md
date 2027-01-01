@@ -1,6 +1,6 @@
 # 发版
 
-在[个人 Gitea](https://gitea.anylocate.cc/anylocate/SJTU-CANVAS-DOWNLOADER/actions) 选择 `main`，设置 `release_tag` 为本次版本标签。推送受保护的版本标签也会启动发版。使用同一提交构建。日常推送不发版。
+在[个人 Gitea](https://gitea.anylocate.cc/Uniseem/SJTU-CANVAS-DOWNLOADER/actions) 选择 `main`，设置 `release_tag` 为本次版本标签。推送受保护的版本标签也会启动发版。使用同一提交构建。日常推送不发版。
 
 ## macOS
 
